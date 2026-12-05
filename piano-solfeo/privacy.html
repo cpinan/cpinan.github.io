@@ -39,7 +39,7 @@
 <div class="container">
 
   <h1>Piano Solfeo — Política de Privacidad</h1>
-  <p class="muted">Última actualización: 23 de octubre de 2026</p>
+  <p class="muted">Última actualización: 5 de diciembre de 2026</p>
 
   <div class="card">
     <p class="lead">Piano Solfeo no tiene cuentas, no pide registro y no recopila tu nombre,
@@ -81,11 +81,13 @@
   <h3>Estadísticas de uso (Analytics)</h3>
   <p>Sólo eventos de categoría, sin contenido:</p>
   <ul>
-    <li><code>session_started</code> — modo y nivel.</li>
+    <li><code>session_started</code>, <code>session_ended</code>, <code>session_abandoned</code> — modo, nivel, duración y número de tarjetas.</li>
     <li><code>card_answered</code> — modo, nivel, si fue correcto y cuántos milisegundos tomó.</li>
-    <li><code>mode_selected</code>, <code>streak_milestone</code>, <code>reminder_opened</code>.</li>
-    <li><code>ad_shown</code>, <code>paywall_viewed</code> — únicamente el lugar de la pantalla
-    donde apareció. Sin precios, sin identificadores de anuncio.</li>
+    <li><code>first_value</code> — modo y cuántos segundos pasaron desde la instalación.</li>
+    <li><code>mode_selected</code>, <code>screen_view</code>, <code>song_selected</code>, <code>song_ended</code>, <code>streak_milestone</code>.</li>
+    <li><code>reminder_opened</code>, <code>reminder_enabled</code>, <code>reminder_permission</code> (aceptado o no).</li>
+    <li><code>review_prompt</code>, <code>rate_tap</code>.</li>
+    <li><code>ad_shown</code>, <code>ad_load_failed</code> (lugar en la pantalla y código de error), <code>ad_impression</code> (formato, unidad e ingreso estimado), <code>paywall_viewed</code>.</li>
     <li>Datos que Google añade por defecto: identificador de instancia de la app, tipo de
     dispositivo, sistema operativo y país aproximado deducido de la dirección IP.</li>
   </ul>
@@ -96,9 +98,10 @@
 
   <h2>4. Publicidad</h2>
   <p>Piano Solfeo es gratuita y se financia con publicidad. Los anuncios los sirve
-  <strong>Google AdMob</strong> y aparecen únicamente en las pantallas fijas (inicio, índice de
-  lecciones y progreso) y al terminar una sesión de práctica. <strong>Nunca aparece un anuncio
-  dentro de un ejercicio</strong>, ni al abrir la aplicación.</p>
+  <strong>Google AdMob</strong> y aparecen en las pantallas fijas (inicio, lecciones, progreso y menú de
+  oído), al terminar una sesión de práctica o al salir del piano, y a veces al volver a la aplicación
+  después de haberla dejado. <strong>Nunca aparece un anuncio dentro de un ejercicio</strong>, ni al
+  abrir la aplicación desde cero.</p>
   <p>Para mostrarlos, el SDK de Google recopila y comparte con Google:</p>
   <ul>
     <li>El <strong>identificador de publicidad de Android</strong> de tu dispositivo.</li>
@@ -166,7 +169,7 @@
 
   <h2>Consentimiento y calificación de la app</h2>
   <p><strong>Consentimiento.</strong> Al abrir la aplicación, la plataforma de mensajes de usuario (UMP) de Google te pide consentimiento donde la ley lo exige. Hasta que lo des, no se piden anuncios y no se activan ni Analytics ni Crashlytics; si lo retiras en Ajustes, se detienen.</p>
-  <p><strong>Invitación a calificar.</strong> Tras algunos usos, la app puede preguntarte si quieres calificarla en Google Play. Para decidir cuándo preguntar guarda en el teléfono solo contadores (aperturas, fecha de instalación, veces que preguntó y tu respuesta). Si eliges «Sí», Google Play muestra su propia hoja de calificación (la gestiona Google; no recibimos tu calificación por esa vía). Si eliges «No, no realmente», puedes enviar comentarios: se abre <em>tu</em> aplicación de correo con un borrador para carlos.pinan@gmail.com y solo se envía si tú lo envías. Se registra como estadística anónima que se mostró la invitación y qué botón pulsaste, sin texto tuyo.</p>
+  <p><strong>Invitación a calificar.</strong> Tras algunos usos, la app puede pedir a Google Play que muestre su hoja de calificación (la gestiona Google; no sabemos si apareció ni recibimos tu calificación por esa vía). Para decidir cuándo pedirlo guarda en el teléfono solo contadores (aperturas, fecha de instalación y veces que preguntó). El botón «Calificar la app» en Ajustes abre la ficha en Google Play. Se registra como estadística anónima que se pidió la hoja o se tocó el botón.</p>
 
   <h2>11. Cambios</h2>
   <p>Si esta política cambia, se actualizará esta página y la fecha del encabezado. Un cambio que
@@ -178,7 +181,7 @@
   <hr>
 
   <h1>Piano Solfeo — Privacy Policy</h1>
-  <p class="muted">Last updated: 23 October 2026</p>
+  <p class="muted">Last updated: 5 December 2026</p>
 
   <div class="card">
     <p class="lead">Piano Solfeo has no accounts, asks for no sign-up, and collects no name,
@@ -220,12 +223,13 @@
   <h3>Usage statistics (Analytics)</h3>
   <p>Category-level events only, with no content:</p>
   <ul>
-    <li><code>session_started</code> — mode and level.</li>
-    <li><code>card_answered</code> — mode, level, whether it was correct, and how many
-    milliseconds it took.</li>
-    <li><code>mode_selected</code>, <code>streak_milestone</code>, <code>reminder_opened</code>.</li>
-    <li><code>ad_shown</code>, <code>paywall_viewed</code> — the position on screen only. No prices,
-    no ad identifiers.</li>
+    <li><code>session_started</code>, <code>session_ended</code>, <code>session_abandoned</code> — mode, level, duration and number of cards.</li>
+    <li><code>card_answered</code> — mode, level, whether it was correct, and how many milliseconds it took.</li>
+    <li><code>first_value</code> — mode and how many seconds after installing.</li>
+    <li><code>mode_selected</code>, <code>screen_view</code>, <code>song_selected</code>, <code>song_ended</code>, <code>streak_milestone</code>.</li>
+    <li><code>reminder_opened</code>, <code>reminder_enabled</code>, <code>reminder_permission</code> (granted or not).</li>
+    <li><code>review_prompt</code>, <code>rate_tap</code>.</li>
+    <li><code>ad_shown</code>, <code>ad_load_failed</code> (position on screen and error code), <code>ad_impression</code> (format, ad unit and estimated revenue), <code>paywall_viewed</code>.</li>
     <li>Data Google adds by default: an app instance identifier, device type, operating system,
     and approximate country derived from the IP address.</li>
   </ul>
@@ -236,9 +240,10 @@
 
   <h2>4. Advertising</h2>
   <p>Piano Solfeo is free and is funded by advertising. Ads are served by <strong>Google
-  AdMob</strong> and appear only on the static screens (home, lesson index and progress) and at the
-  end of a practice session. <strong>An ad never appears inside an exercise</strong>, nor when the
-  app opens.</p>
+  AdMob</strong> and appear on the static screens (home, lessons, progress and the ear training menu), at
+  the end of a practice session or on leaving the piano, and sometimes when you come back to the app
+  after leaving it. <strong>An ad never appears inside an exercise</strong>, nor when the app is opened
+  from scratch.</p>
   <p>To show them, Google's SDK collects and shares with Google:</p>
   <ul>
     <li>Your device's <strong>Android advertising ID</strong>.</li>
@@ -301,7 +306,7 @@
 
   <h2>Consent and rating prompt</h2>
   <p><strong>Consent.</strong> When you open the app, Google’s User Messaging Platform (UMP) asks for consent where the law requires it. Until you give it, no ads are requested and neither Analytics nor Crashlytics is switched on; if you withdraw it in Settings, they stop.</p>
-  <p><strong>Rating prompt.</strong> After some use the app may ask whether you want to rate it on Google Play. To decide when to ask it keeps only counters on the phone (launches, install date, times asked and your answer). If you choose “Yes”, Google Play shows its own rating sheet (run by Google; we do not receive your rating that way). If you choose “Not really” you can send feedback: <em>your</em> email app opens with a draft to carlos.pinan@gmail.com and nothing is sent unless you send it. We record, as an anonymous statistic, that the prompt was shown and which button you pressed, with no text of yours.</p>
+  <p><strong>Rating prompt.</strong> After some use the app may ask Google Play to show its rating sheet (run by Google; we do not learn whether it appeared or receive your rating that way). To decide when to ask it keeps only counters on the phone (launches, install date and times asked). The “Rate the app” button in Settings opens the Google Play listing. We record, as an anonymous statistic, that the sheet was requested or the button tapped.</p>
 
   <h2>11. Changes</h2>
   <p>If this policy changes, this page and the date at the top will be updated. Any change that
