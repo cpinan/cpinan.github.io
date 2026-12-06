@@ -85,23 +85,24 @@
   <div class="body">
 
   <h1>Privacy Policy</h1>
-  <p class="muted">Last updated: 23 October 2026</p>
+  <p class="muted">Last updated: 5 December 2026</p>
 
   <div class="note">
     <p><strong>Retro 3D Maze shows ads, and reports crashes and basic usage statistics. It collects
-    nothing else.</strong> There are no accounts, and nothing you do in the maze is recorded
-    anywhere but on your own phone. Three things leave the device: ad requests, served by Google
+    nothing else.</strong> There are no accounts. Three things leave the device: ad requests, served by Google
     AdMob (section 3); crash reports, sent through Google Firebase Crashlytics; and basic usage
     statistics, sent through Google Firebase Analytics (both in section 4). None of it contains
-    your name, email address or anything you typed or played.</p>
+    your name, email address or anything you typed.</p>
     <p class="muted">Versions up to 1.0.0 declared no Android permissions at all and could not make
     a network request. Version 1.1.0 added ads, and with them the internet and advertising-ID
-    permissions. Version 1.2.3 added crash reports and usage statistics. This page was rewritten
+    permissions. Version 1.2.3 added crash reports and usage statistics. Version 1.3.0 added usage
+    events about mazes and buttons. This page was rewritten
     for each change rather than quietly amended.</p>
   </div>
 
   <h2>1. Information kept on your device</h2>
-  <p>The app stores one preferences file, <code>maze3d.xml</code>, on your device. It holds:</p>
+  <p>The app stores its settings and progress in a preferences file, <code>maze3d.xml</code>, on
+  your device. It holds:</p>
   <ul>
     <li>Your settings: which screen saver, mode, maze algorithm, maze size, texture pack, walk
     speed, the floor-plan map, rats, globes and rainbow toggles, and the words you typed for
@@ -109,11 +110,15 @@
     <li>For each screen saver you unlocked with a video, the time that unlock runs out.</li>
     <li>Your progress: how many mazes you have solved, your best time for each algorithm and size,
     and whether the hidden word has been entered.</li>
+    <li>For the daily maze: the last day you solved it, your streak and your best time; and
+    whether the one-time suggestion card has been dismissed.</li>
     <li>How many times you have come back from a maze, and when the last full-screen ad was shown.
     This is what spaces the ads out; it is a counter and a timestamp, and it is never sent
     anywhere.</li>
     <li>If you chose a custom wall image, a <em>reference</em> to that image — not a copy of it.</li>
   </ul>
+  <p>A second file, <code>review_prompt.xml</code>, holds when you installed, how many times you
+  opened the app, and how many times and when it asked for a rating. It is not backed up.</p>
   <p>Google's ad and consent libraries keep a few small preference files of their own beside it,
   holding ad settings and your consent answer. The app creates no database and no other files.</p>
 
@@ -127,16 +132,16 @@
   <p>Ads are served by <strong>Google AdMob</strong> and appear in exactly four places:</p>
   <ul>
     <li>A banner strip below the settings dialog.</li>
-    <li>A full-screen ad when you return to the settings dialog from a maze — every third time, and
-    never less than ninety seconds after the last one.</li>
+    <li>A full-screen ad when you return to the settings dialog from a maze — every second time,
+    and never less than ninety seconds after the last one.</li>
     <li>In Play mode, a full-screen ad when you tap <strong>New maze</strong> after solving one —
     never after your first solve, never on reaching the exit, and never within ninety seconds of
     the previous full-screen ad.</li>
-    <li>A video, only when you tap the button to watch one, which unlocks a screen saver for 24
-    hours.</li>
+    <li>A video, only when you tap the button to watch one. It unlocks a screen saver for 24
+    hours, or, in Play mode, shows the whole map of the current maze.</li>
   </ul>
-  <p>There are no ads while you are walking a maze, none in the live wallpaper, and none in the
-  screen saver. Those three run exactly as they did before.</p>
+  <p>There is no banner and no ad appears by itself while you are walking a maze. There are none in
+  the live wallpaper and none in the screen saver.</p>
   <p>To fetch an ad, Google's code inside the app asks Google's ad servers for one. That request
   carries what any ad request carries: your device's <strong>advertising ID</strong>, your IP
   address — which implies an approximate, city-level location — and technical details about the
@@ -170,22 +175,35 @@
     it entirely from <strong>Settings → Google → Backup</strong> on your device.</li>
   </ul>
   <h3>Crash reports and usage statistics</h3>
-  <p>Since version 1.2.3 the app includes <strong>Google Firebase Crashlytics</strong> and
-  <strong>Google Firebase Analytics</strong>, to find out when the app crashes and how many people
-  use it. They are on in the Play Store version of the app and off in test builds.</p>
+  <p>The app includes <strong>Google Firebase Crashlytics</strong> and <strong>Google Firebase
+  Analytics</strong>, to find out when the app crashes and how it is used. In the Play Store
+  version both start switched off and are turned on only once the consent step allows ads; if you
+  withdraw that, they are switched off again. Test builds do not send them.</p>
   <ul>
     <li><strong>A crash report</strong> is sent when the app crashes: the technical trace of where
     it failed, the app version, your device's model and Android version, how much memory and
     storage it had free, and the time. It contains nothing you typed and nothing from your wall
     image.</li>
-    <li><strong>Usage statistics</strong> are the ones Firebase Analytics gathers by itself: that
-    the app was opened, how long a session lasted, the app version, your device model and Android
-    version, your approximate country (worked out from your IP address) and your device's
-    <strong>advertising ID</strong> where one is available. The app records no custom events of
-    its own, so nothing about which mazes you play or what you choose is sent.</li>
-    <li>Both attach a randomly generated <strong>Firebase installation ID</strong>. It identifies
-    this installation of the app, not you; it is not your name, your account or your phone number,
-    and it is replaced if you uninstall and reinstall.</li>
+    <li><strong>Usage statistics Firebase gathers by itself</strong>: that the app was opened, how
+    long a session lasted, the app version, your device model and Android version, your approximate
+    country (worked out from your IP address) and your device's <strong>advertising ID</strong>
+    where one is available.</li>
+    <li><strong>Usage events the app records</strong>, since version 1.3.0:
+      <ul>
+        <li>a maze was started, solved or left: its algorithm and size, whether it was the daily
+        maze, the time taken, and whether the autopilot or the X-ray map was used;</li>
+        <li>the length of your daily maze streak, and how long after installing you solved your
+        first maze;</li>
+        <li>which screen saver you chose, and whether you started or finished unlocking one;</li>
+        <li>buttons you tapped: set wallpaper, set screen saver, X-ray map, rate app, send
+        feedback, and the suggestion card (also that the card was shown);</li>
+        <li>an X-ray map was offered, a full-screen ad was shown, an ad failed to load (with its
+        error code), and a rating window was requested.</li>
+      </ul>
+    No event contains text you typed, a file name or a picture.</li>
+    <li>Both services attach a randomly generated <strong>Firebase installation ID</strong>. It
+    identifies this installation of the app, not you; it is not your name, your account or your
+    phone number, and it is replaced if you uninstall and reinstall.</li>
   </ul>
   <p>This data goes to Google, which runs Firebase, and we read it in aggregate in Firebase's
   console. Google explains how it is handled in
@@ -199,9 +217,13 @@
   <h2>5. What is never collected</h2>
   <p>No name, no email address, no phone number, no contacts, no precise location, no photos or
   files beyond the single wall image you choose — and that one is only read, never sent. No account
-  of any kind, no record of which mazes you played or how you played them, no free text. The app
+  of any kind and no free text. The app
   has no code that gathers any of it. The only things that do leave the device are the ad requests,
   crash reports and usage statistics listed in sections 3 and 4, in full.</p>
+
+  <p><strong>Send feedback</strong> opens your own email app with our address and the app version
+  in the subject. Nothing is sent unless you send it; if you do, we receive your email address and
+  what you wrote, and use them only to answer you. <strong>Rate app</strong> opens the Play Store.</p>
 
   <h2>6. Permissions</h2>
   <p>The app declares three permissions, for ads and for crash and usage reporting:</p>
@@ -230,8 +252,8 @@
     <li>With Google, for crash reports and usage statistics: for a limited period set by Firebase's
     retention rules, linked in section 4.</li>
     <li>With us: only what we see in Firebase's console — aggregate crash reports and usage
-    figures tied to a random installation ID. We never receive your name, email or anything that
-    identifies you.</li>
+    figures tied to a random installation ID. Unless you write to us, we never receive your name, email or
+    anything that identifies you.</li>
   </ul>
 
   <h2>8. Children</h2>
@@ -262,26 +284,26 @@
   <hr>
 
   <h1>Política de Privacidad</h1>
-  <p class="muted">Última actualización: 23 de octubre de 2026</p>
+  <p class="muted">Última actualización: 5 de diciembre de 2026</p>
 
   <div class="note">
     <p><strong>Retro 3D Maze muestra anuncios e informa de los errores y de estadísticas básicas
-    de uso. No recopila nada más.</strong> No hay cuentas, y nada de lo que haces en el laberinto
-    se registra en otro sitio que no sea tu propio teléfono. Tres cosas salen del dispositivo: las
+    de uso. No recopila nada más.</strong> No hay cuentas. Tres cosas salen del dispositivo: las
     peticiones de anuncios, que sirve Google AdMob (sección 3); los informes de errores, enviados
     con Google Firebase Crashlytics; y estadísticas básicas de uso, enviadas con Google Firebase
     Analytics (ambos en la sección 4). Nada de eso contiene tu nombre, tu correo ni nada de lo que
-    escribiste o jugaste.</p>
+    escribiste.</p>
     <p class="muted">Las versiones hasta la 1.0.0 no declaraban ningún permiso de Android y eran
     incapaces de hacer una petición de red. La versión 1.1.0 añadió anuncios, y con ellos los
     permisos de internet y de identificador de publicidad. La versión 1.2.3 añadió informes de
-    errores y estadísticas de uso. Esta página se reescribió con cada cambio, en lugar de
+    errores y estadísticas de uso. La versión 1.3.0 añadió eventos de uso sobre laberintos y
+    botones. Esta página se reescribió con cada cambio, en lugar de
     retocarse en silencio.</p>
   </div>
 
   <h2>1. Información que se guarda en tu dispositivo</h2>
-  <p>La aplicación guarda un único archivo de preferencias, <code>maze3d.xml</code>, en tu
-  dispositivo. Contiene:</p>
+  <p>La aplicación guarda tus ajustes y tu progreso en un archivo de preferencias,
+  <code>maze3d.xml</code>, en tu dispositivo. Contiene:</p>
   <ul>
     <li>Tus ajustes: qué salvapantallas, modo, algoritmo del laberinto, tamaño, paquete de
     texturas, velocidad, las casillas de plano, ratas, globos y colores, y el texto que escribiste
@@ -290,12 +312,17 @@
     desbloqueo.</li>
     <li>Tu progreso: cuántos laberintos has resuelto, tu mejor tiempo para cada algoritmo y tamaño,
     y si se ha introducido la palabra oculta.</li>
+    <li>Del laberinto del día: el último día que lo resolviste, tu racha y tu mejor tiempo; y si
+    ya cerraste la tarjeta de sugerencia.</li>
     <li>Cuántas veces has vuelto de un laberinto y cuándo se mostró el último anuncio a pantalla
     completa. Eso es lo que espacia los anuncios: un contador y una fecha, y nunca se envían a
     ninguna parte.</li>
     <li>Si elegiste una imagen propia para las paredes, una <em>referencia</em> a esa imagen — no
     una copia de ella.</li>
   </ul>
+  <p>Un segundo archivo, <code>review_prompt.xml</code>, guarda cuándo instalaste, cuántas veces
+  abriste la aplicación y cuántas veces y cuándo pidió una calificación. No se incluye en la copia
+  de seguridad.</p>
   <p>Las bibliotecas de anuncios y de consentimiento de Google guardan a su vez algunos archivos de
   preferencias pequeños, con la configuración de anuncios y tu respuesta de consentimiento. La
   aplicación no crea ninguna base de datos ni otros archivos.</p>
@@ -312,15 +339,15 @@
   <ul>
     <li>Un banner debajo del cuadro de ajustes.</li>
     <li>Un anuncio a pantalla completa al volver al cuadro de ajustes desde un laberinto — una de
-    cada tres veces, y nunca antes de noventa segundos desde el anterior.</li>
+    cada dos veces, y nunca antes de noventa segundos desde el anterior.</li>
     <li>En el modo juego, un anuncio a pantalla completa al tocar <strong>New maze</strong> después
     de resolver uno — nunca tras tu primer laberinto, nunca al llegar a la salida y nunca antes de
     noventa segundos desde el anterior.</li>
-    <li>Un video, sólo cuando pulsas el botón para verlo, que desbloquea un salvapantallas durante
-    24 horas.</li>
+    <li>Un video, sólo cuando pulsas el botón para verlo. Desbloquea un salvapantallas durante 24
+    horas o, en el modo juego, muestra el mapa completo del laberinto actual.</li>
   </ul>
-  <p>No hay anuncios mientras recorres un laberinto, ninguno en el fondo de pantalla animado y
-  ninguno en el salvapantallas. Esos tres funcionan igual que antes.</p>
+  <p>Mientras recorres un laberinto no hay banner ni aparece ningún anuncio por su cuenta. No hay
+  anuncios en el fondo de pantalla animado ni en el salvapantallas.</p>
   <p>Para pedir un anuncio, el código de Google dentro de la aplicación se lo solicita a los
   servidores de Google. Esa petición lleva lo que lleva cualquier petición de anuncios: el
   <strong>identificador de publicidad</strong> de tu dispositivo, tu dirección IP — que implica una
@@ -358,24 +385,37 @@
     Copia de seguridad</strong>.</li>
   </ul>
   <h3>Informes de errores y estadísticas de uso</h3>
-  <p>Desde la versión 1.2.3 la aplicación incluye <strong>Google Firebase Crashlytics</strong> y
-  <strong>Google Firebase Analytics</strong>, para saber cuándo falla la aplicación y cuántas
-  personas la usan. Están activos en la versión de Play Store y desactivados en las compilaciones
-  de prueba.</p>
+  <p>La aplicación incluye <strong>Google Firebase Crashlytics</strong> y <strong>Google Firebase
+  Analytics</strong>, para saber cuándo falla la aplicación y cómo se usa. En la versión de Play
+  Store ambos empiezan desactivados y sólo se activan cuando el paso de consentimiento permite los
+  anuncios; si retiras ese permiso, vuelven a desactivarse. Las compilaciones de prueba no los
+  envían.</p>
   <ul>
     <li><strong>Un informe de error</strong> se envía cuando la aplicación falla: el rastro técnico
     de dónde falló, la versión de la aplicación, el modelo de tu dispositivo y su versión de
     Android, cuánta memoria y almacenamiento tenía libres, y la hora. No contiene nada de lo que
     escribiste ni nada de tu imagen de pared.</li>
-    <li><strong>Las estadísticas de uso</strong> son las que Firebase Analytics recoge por sí
-    mismo: que la aplicación se abrió, cuánto duró una sesión, la versión de la aplicación, el
-    modelo y la versión de Android de tu dispositivo, tu país aproximado (deducido de tu dirección
-    IP) y el <strong>identificador de publicidad</strong> de tu dispositivo cuando hay uno
-    disponible. La aplicación no registra eventos propios, así que no se envía nada sobre qué
-    laberintos juegas ni qué eliges.</li>
-    <li>Ambos añaden un <strong>identificador de instalación de Firebase</strong> generado al azar.
-    Identifica esta instalación de la aplicación, no a ti; no es tu nombre, tu cuenta ni tu número
-    de teléfono, y se reemplaza si desinstalas y vuelves a instalar.</li>
+    <li><strong>Estadísticas que Firebase recoge por sí mismo</strong>: que la aplicación se abrió,
+    cuánto duró una sesión, la versión de la aplicación, el modelo y la versión de Android de tu
+    dispositivo, tu país aproximado (deducido de tu dirección IP) y el <strong>identificador de
+    publicidad</strong> de tu dispositivo cuando hay uno disponible.</li>
+    <li><strong>Eventos de uso que registra la aplicación</strong>, desde la versión 1.3.0:
+      <ul>
+        <li>se empezó, resolvió o abandonó un laberinto: su algoritmo y tamaño, si era el laberinto
+        del día, el tiempo empleado y si se usó el piloto automático o el mapa de rayos X;</li>
+        <li>la longitud de tu racha del laberinto del día, y cuánto tiempo después de instalar
+        resolviste tu primer laberinto;</li>
+        <li>qué salvapantallas elegiste, y si empezaste o terminaste de desbloquear uno;</li>
+        <li>botones que tocaste: poner fondo de pantalla, poner salvapantallas, mapa de rayos X,
+        calificar la app, enviar comentarios y la tarjeta de sugerencia (también que la tarjeta se
+        mostró);</li>
+        <li>se ofreció un mapa de rayos X, se mostró un anuncio a pantalla completa, un anuncio no
+        cargó (con su código de error) y se solicitó una ventana de calificación.</li>
+      </ul>
+    Ningún evento contiene texto que escribiste, nombres de archivo ni imágenes.</li>
+    <li>Ambos servicios añaden un <strong>identificador de instalación de Firebase</strong> generado
+    al azar. Identifica esta instalación de la aplicación, no a ti; no es tu nombre, tu cuenta ni
+    tu número de teléfono, y se reemplaza si desinstalas y vuelves a instalar.</li>
   </ul>
   <p>Estos datos van a Google, que gestiona Firebase, y nosotros los consultamos de forma agregada
   en la consola de Firebase. Google explica cómo los trata en
@@ -390,10 +430,15 @@
   <h2>5. Qué nunca se recopila</h2>
   <p>Ni nombre, ni correo electrónico, ni número de teléfono, ni contactos, ni ubicación precisa, ni
   fotos o archivos más allá de la única imagen de pared que elijas — y esa sólo se lee, nunca se
-  envía. Ninguna cuenta de ningún tipo, ni registro de qué laberintos jugaste o cómo, ni texto
+  envía. Ninguna cuenta de ningún tipo ni texto
   libre. La aplicación no tiene código que recoja nada de eso. Lo único que sí sale del dispositivo
   son las peticiones de anuncios, los informes de errores y las estadísticas de uso de las
   secciones 3 y 4, completos.</p>
+
+  <p><strong>Enviar comentarios</strong> abre tu propia aplicación de correo con nuestra dirección y
+  la versión de la app en el asunto. No se envía nada si no lo envías tú; si lo haces, recibimos tu
+  dirección de correo y lo que escribiste, y sólo los usamos para responderte. <strong>Calificar la
+  app</strong> abre Play Store.</p>
 
   <h2>6. Permisos</h2>
   <p>La aplicación declara tres permisos, para los anuncios y para los informes de errores y de uso:</p>
@@ -423,8 +468,8 @@
     <li>En Google, para los informes de errores y las estadísticas de uso: durante un periodo
     limitado según las reglas de retención de Firebase, enlazadas en la sección 4.</li>
     <li>Con nosotros: sólo lo que vemos en la consola de Firebase — informes de errores y cifras de
-    uso agregados, asociados a un identificador de instalación aleatorio. Nunca recibimos tu
-    nombre, tu correo ni nada que te identifique.</li>
+    uso agregados, asociados a un identificador de instalación aleatorio. Si no nos escribes, nunca
+    recibimos tu nombre, tu correo ni nada que te identifique.</li>
   </ul>
 
   <h2>8. Menores de edad</h2>
