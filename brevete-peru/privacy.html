@@ -30,7 +30,7 @@
 <div class="container">
 
   <h1>Brevete Perú — Política de Privacidad</h1>
-  <p class="muted">Última actualización: 23 de octubre de 2026</p>
+  <p class="muted">Última actualización: 16 de diciembre de 2026</p>
 
   <div class="card">
     <p class="lead">Brevete Perú no tiene cuentas, no pide registro y no recopila tu nombre, tu correo
@@ -46,8 +46,12 @@
     <li>El historial de tus simulacros: fecha, puntaje y tiempo usado.</li>
     <li>Tu racha de estudio, tu meta diaria y tus preferencias.</li>
     <li>Contadores internos de anuncios (por ejemplo, cuántas veces abriste la app).</li>
+    <li>La fecha de tu examen, si la pones, y el plan de estudio que se arma con ella.</li>
+    <li>La región donde vas a rendir y los pasos del trámite que marcas como hechos.</li>
+    <li>La hora y los tipos de recordatorio que elijas.</li>
+    <li>Un simulacro a medias, para retomarlo si la app se cierra.</li>
   </ul>
-  <p>Desinstalar la aplicación, o usar «Borrar mi progreso» en Ajustes, elimina todo esto del teléfono.</p>
+  <p>«Borrar mi progreso» en Ajustes elimina tus respuestas e historial. La fecha del examen, la región y los demás ajustes se eliminan al desinstalar la aplicación o borrar sus datos en Android.</p>
 
   <h2>2. Copia de seguridad de Android</h2>
   <p>La aplicación tiene la copia de seguridad automática de Android <strong>desactivada</strong>
@@ -76,11 +80,23 @@
     <li><code>screen_time</code>, <code>exam_abandon</code>, <code>daily_goal_changed</code> — cuánto tiempo estuviste en una pantalla, si saliste de un simulacro a medias y la meta diaria elegida.</li>
     <li><code>ad_opportunity</code>, <code>ad_loaded</code>, <code>ad_load_failed</code>, <code>ad_click</code>, <code>ad_revenue</code> — si un anuncio estaba disponible, se mostró, se tocó y cuánto rindió. No incluyen datos tuyos.</li>
     <li>Etiquetas de uso en rangos (por ejemplo «3-9 simulacros» o «racha 3-6 días»), nunca valores exactos.</li>
-    <li><code>rewarded_tapped</code>, <code>rewarded_earned</code>, <code>interstitial_shown</code>,
-    <code>app_open_ad_shown</code>, <code>remove_ads_tapped</code> — que se mostró o tocó un anuncio u oferta.</li>
+    <li><code>ad_shown</code>, <code>ad_skipped</code>, <code>rewarded_tapped</code>, <code>ad_reward_earned</code>,
+    <code>remove_ads_tapped</code> y similares — que se mostró, omitió o tocó un anuncio u oferta.</li>
+    <li>Plan y examen: cuántos días faltan (en rangos), qué tipo de tarea completaste y, si respondes a «¿Aprobaste?», tu respuesta.</li>
+    <li>La región que eliges en la guía del examen y si tocas el mapa, la cita, la fuente oficial o compartir.</li>
+    <li>Recordatorios: si diste permiso, y qué tipo de aviso se envió o abriste.</li>
+    <li>Compartir: qué compartiste (resultado, progreso o sede), no a quién.</li>
+    <li>Uso general: cuántos días seguidos llevas, cuánto duró la sesión, enlaces abiertos por tipo, errores de la app y si apagas las estadísticas.</li>
     <li>Datos que Google añade por defecto: identificador de instancia de la app, tipo de dispositivo,
     sistema operativo y país aproximado deducido de la dirección IP.</li>
   </ul>
+  <p>Puedes apagar las estadísticas de uso en Ajustes («Estadísticas de uso»).</p>
+
+  <h3>Actualizaciones de contenido</h3>
+  <p>La aplicación puede descargar preguntas y datos de sedes actualizados desde GitHub Pages. Como en cualquier descarga, el servidor ve tu dirección IP; no se envían datos tuyos.</p>
+
+  <h3>Recordatorios y compartir</h3>
+  <p>Los recordatorios se programan en tu teléfono, sin servidor. La imagen que compartes se crea en el teléfono, no lleva tu nombre y solo va a la aplicación que tú elijas. Lo que abras fuera de la app (mapas, WhatsApp, calendario, páginas oficiales) se rige por la política de esa aplicación o sitio.</p>
 
   <h3>Configuración remota (Remote Config)</h3>
   <p>La aplicación consulta a Google unos pocos valores de configuración, como si los anuncios están
@@ -89,7 +105,7 @@
   <h2>4. Publicidad</h2>
   <p>Brevete Perú es gratuita y se financia con publicidad. Los anuncios los sirve
   <strong>Google AdMob</strong>: banners en pantallas fijas, anuncios a pantalla completa al cambiar de
-  pantalla o al terminar o salir de un simulacro, un anuncio al abrir la aplicación cada ciertas veces y
+  pantalla, al terminar una práctica o al terminar o salir de un simulacro, anuncios integrados en listas, un anuncio al abrir la aplicación cada ciertas veces y
   anuncios con recompensa que tú eliges ver. <strong>Nunca aparece un anuncio mientras respondes una
   pregunta.</strong></p>
   <p>Para mostrarlos, el SDK de Google recopila y comparte con Google:</p>
@@ -134,6 +150,8 @@
     <li><strong>Internet y estado de la red</strong> — para anuncios, informes de fallos, estadísticas y configuración remota.</li>
     <li><strong>Facturación de Google Play</strong> — para compras dentro de la app, si se ofrecen.</li>
     <li><strong>Identificador de publicidad</strong> (<code>AD_ID</code> y los permisos de <em>ad services</em>) — los añade el SDK de anuncios para lo descrito en la sección 4.</li>
+    <li><strong>Notificaciones</strong> — solo si activas los recordatorios; puedes negarlo.</li>
+    <li><strong>Inicio del teléfono</strong> — para volver a programar tus recordatorios tras reiniciar.</li>
   </ul>
   <p>La aplicación no pide acceso a tu ubicación, contactos, cámara, micrófono, fotos ni archivos.</p>
 
@@ -161,7 +179,7 @@
   <hr>
 
   <h1>Brevete Perú — Privacy Policy</h1>
-  <p class="muted">Last updated: 23 October 2026</p>
+  <p class="muted">Last updated: 16 December 2026</p>
 
   <div class="card">
     <p class="lead">Brevete Perú has no accounts, asks for no sign-up and does not collect your name,
@@ -176,8 +194,12 @@
     <li>Your mock-exam history: date, score and time used.</li>
     <li>Your study streak, daily goal and preferences.</li>
     <li>Internal ad counters (for example, how many times you opened the app).</li>
+    <li>Your exam date, if you set it, and the study plan built from it.</li>
+    <li>The region where you will take the exam and the procedure steps you tick.</li>
+    <li>The reminder time and types you choose.</li>
+    <li>A half-finished mock exam, so you can resume it if the app closes.</li>
   </ul>
-  <p>Uninstalling the app, or using “Borrar mi progreso” in Settings, removes all of it from the phone.</p>
+  <p>“Borrar mi progreso” in Settings removes your answers and history. Exam date, region and other settings are removed when you uninstall the app or clear its data in Android.</p>
 
   <h2>2. Android backup</h2>
   <p>Android automatic backup is <strong>turned off</strong> for the app (<code>allowBackup=false</code>).
@@ -189,13 +211,15 @@
   Google LLC. Purchases, if offered, are processed by <strong>Google Play</strong>.</p>
   <ul>
     <li><strong>Crash reports:</strong> technical crash detail, device model, Android and app version, a Firebase installation ID and the time.</li>
-    <li><strong>Analytics:</strong> screen names; which mock exam, how many correct and whether it was passed; the practice topic and totals; and that an ad or offer was shown, tapped or failed to load, and what it earned; the public question number, its topic, whether you got it right and how long you took; how long you stayed on a screen; whether you left a mock exam early; and broad usage ranges (for example "3-9 exams"). Google also adds an app-instance ID, device type, OS and approximate country from the IP address.</li>
+    <li><strong>Analytics:</strong> screen names; which mock exam, how many correct and whether it was passed; the practice topic and totals; and that an ad or offer was shown, tapped or failed to load, and what it earned; the public question number, its topic, whether you got it right and how long you took; how long you stayed on a screen; whether you left a mock exam early; and broad usage ranges (for example "3-9 exams"). days left until your exam (in ranges), study tasks completed and your answer to “Did you pass?”; the region chosen in the exam guide and taps there; whether you allowed notifications and which reminders were sent or opened; what you shared (not with whom); streak length, session duration, types of links opened and app errors. Google also adds an app-instance ID, device type, OS and approximate country from the IP address. You can turn usage statistics off in Settings.</li>
     <li><strong>Remote Config:</strong> a download of a few settings, such as whether ads are on. It sends nothing of yours.</li>
+    <li><strong>Content updates:</strong> updated questions and venue data may be downloaded from GitHub Pages; the server sees your IP address, as with any download.</li>
+    <li><strong>Reminders and sharing:</strong> reminders are scheduled on your phone, with no server. A shared image is created on the phone, carries no name and goes only to the app you pick. Maps, WhatsApp, calendar and official pages you open follow their own policies.</li>
   </ul>
 
   <h2>4. Advertising</h2>
   <p>The app is free and funded by ads served by <strong>Google AdMob</strong>: banners, full-screen ads
-  between screens or when a mock exam ends or is abandoned, an app-open ad every few launches, and
+  between screens, when a practice run or mock exam ends or is abandoned, native ads inside lists, an app-open ad every few launches, and
   rewarded ads you choose to watch. <strong>An ad never appears while you are answering a question.</strong>
   To show them, the Google SDK collects and shares with Google your Android advertising ID, technical
   device data, an approximate location derived from the IP address, and ad interactions. See
@@ -215,8 +239,8 @@
   <p>Data is used to fix crashes, understand which exams and topics are used, and show and measure ads.
   We do not sell your information. Crash reports are kept about 90 days, analytics up to 14 months,
   advertising data by Google under its own policies, and on-device data until you uninstall or reset.
-  Permissions: internet and network state, Google Play billing, and the advertising ID added by the ads
-  SDK. The app does not request location, contacts, camera, microphone, photos or files.</p>
+  Permissions: internet and network state, Google Play billing, the advertising ID added by the ads
+  SDK, notifications (only if you turn reminders on) and run-at-startup (to reschedule reminders). The app does not request location, contacts, camera, microphone, photos or files.</p>
 
   <h2>7. Children</h2>
   <p>The app is aimed at people preparing for a driving licence, i.e. adults. It is not directed at
