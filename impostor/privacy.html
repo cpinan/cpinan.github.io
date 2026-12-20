@@ -26,8 +26,8 @@
 <body>
 <div class="container">
 <h1>Política de Privacidad — Sospechoso</h1>
-<p class='muted'>Última actualización: 19 de diciembre de 2026</p>
-<div class='card'><p class='lead'>Sospechoso se juega sin conexión: no necesitas cuenta, no te pedimos tu nombre real, correo ni ubicación, y no usamos servidores propios. La app muestra anuncios de Google AdMob y vende compras dentro de la app a través de Google Play; esas dos partes sí usan internet y se explican abajo.</p></div>
+<p class='muted'>Última actualización: 20 de diciembre de 2026</p>
+<div class='card'><p class='lead'>Sospechoso se juega sin conexión: no necesitas cuenta, no te pedimos tu nombre real, correo ni ubicación, y no usamos servidores propios. La app muestra anuncios de Google AdMob y vende compras dentro de la app a través de Google Play, y consulta Google Firebase Remote Config para activar eventos de temporada; esas tres partes sí usan internet y se explican abajo.</p></div>
 <h2>Lo que se guarda en tu teléfono</h2>
 <p>Estos datos se guardan solo en el almacenamiento privado de la app y se borran si desinstalas la app o borras sus datos:</p>
 <ul><li>Los nombres de los jugadores que escribes.</li><li>Tus ajustes: idioma, tema, estilo de carta, sonido, vibración y tus respuestas de consentimiento.</li><li>Tus paquetes de palabras personalizados, tu última configuración de partida y tus estadísticas de juego.</li><li>Tus partidas gratis restantes, rondas de prueba y una copia de tus compras para usar la app sin conexión.</li></ul>
@@ -35,18 +35,20 @@
 <p>Las palabras, preguntas y roles secretos de cada ronda nunca se registran ni se envían a ninguna parte.</p>
 <h2>Lo que sale de tu teléfono</h2>
 <h3>Anuncios (Google AdMob)</h3>
-<p>La app muestra anuncios intersticiales y con recompensa. Para cargarlos, el SDK de Google Mobile Ads se conecta a internet y puede recibir tu dirección IP, información del dispositivo y tu identificador de publicidad. Los anuncios personalizados solo se usan si lo aceptas en la pantalla de consentimiento; puedes cambiarlo en cualquier momento en Ajustes → Privacidad y anuncios. Si lo rechazas, los anuncios son no personalizados y no se muestran anuncios automáticos entre partidas: solo los anuncios con recompensa que tú decides ver. Los anuncios nunca aparecen durante una ronda de juego.</p>
+<p>La app muestra anuncios intersticiales, con recompensa, intersticiales con recompensa, nativos y de apertura de la app. Para cargarlos, el SDK de Google Mobile Ads se conecta a internet y puede recibir tu dirección IP, información del dispositivo y tu identificador de publicidad. Los anuncios personalizados solo se usan si lo aceptas en la pantalla de consentimiento; puedes cambiarlo en cualquier momento en Ajustes → Privacidad y anuncios. Si lo rechazas, los anuncios siguen apareciendo pero son no personalizados. En la Unión Europea, el Reino Unido y Suiza, el formulario de consentimiento de Google decide además si se pueden mostrar anuncios. Los anuncios nunca aparecen durante una ronda de juego; quien compra «quitar anuncios» o «desbloquear todo» no ve anuncios.</p>
 <p>Más información: <a href='https://policies.google.com/technologies/ads'>policies.google.com/technologies/ads</a>.</p>
 <h3>Compras (Google Play)</h3>
 <p>Las compras (quitar anuncios, desbloquear todo) las procesa Google Play. No recibimos tus datos de pago; solo la app consulta a Google Play qué compras tienes.</p>
 <h3>Copia de seguridad</h3>
 <p>La copia de seguridad automática de Android está desactivada para esta app, así que sus datos no se suben a tu cuenta de Google.</p>
+<h3>Eventos de temporada (Google Firebase Remote Config)</h3>
+<p>Al abrir la app, Firebase Remote Config descarga unos pocos ajustes (por ejemplo, si el evento de Navidad está activo y qué contenido es gratis durante él). Para eso Google recibe tu dirección IP, información básica del dispositivo y un identificador de instalación de Firebase, que no te identifica y se borra al desinstalar la app. No se envía nada de lo que haces en el juego. Si no hay internet, la app usa los valores guardados o las fechas del evento.</p>
 <h3>Estadísticas y errores</h3>
 <p>La app no envía estadísticas de uso ni informes de fallos a ningún servicio. Los interruptores de Ajustes → Privacidad y anuncios guardan tu preferencia por si esto cambia en el futuro; si cambia, actualizaremos esta política antes.</p>
 <h2>Lo que nunca recopilamos</h2>
 <ul><li>Tu nombre real, correo, teléfono o cuenta.</li><li>Tu ubicación.</li><li>Tus contactos, fotos, micrófono o cámara.</li><li>Los nombres de jugadores que escribes: nunca salen del teléfono.</li></ul>
 <h2>Permisos</h2>
-<ul><li><code>INTERNET</code> y <code>ACCESS_NETWORK_STATE</code>: cargar anuncios y consultar compras.</li><li><code>VIBRATE</code>: la vibración del juego (puedes apagarla en Ajustes).</li><li><code>AD_ID</code> y permisos de AdServices: los usa el SDK de anuncios para el identificador de publicidad.</li><li><code>BILLING</code>: compras con Google Play.</li><li><code>WAKE_LOCK</code> y <code>FOREGROUND_SERVICE</code>: los declaran las librerías de anuncios para su trabajo en segundo plano.</li></ul>
+<ul><li><code>INTERNET</code> y <code>ACCESS_NETWORK_STATE</code>: cargar anuncios, consultar compras y descargar los ajustes de eventos de temporada.</li><li><code>VIBRATE</code>: la vibración del juego (puedes apagarla en Ajustes).</li><li><code>AD_ID</code> y permisos de AdServices: los usa el SDK de anuncios para el identificador de publicidad.</li><li><code>BILLING</code>: compras con Google Play.</li><li><code>WAKE_LOCK</code> y <code>FOREGROUND_SERVICE</code>: los declaran las librerías de anuncios para su trabajo en segundo plano.</li></ul>
 <h2>Conservación</h2>
 <p>En tu teléfono, los datos duran hasta que desinstales la app o borres sus datos. No conservamos ningún dato en servidores propios porque no los tenemos.</p>
 <h2>Menores</h2>
@@ -59,8 +61,8 @@
 <p><a href='mailto:carlos.pinan@gmail.com'>carlos.pinan@gmail.com</a></p>
 <hr>
 <h1>Privacy Policy — Shady</h1>
-<p class='muted'>Last updated: December 19, 2026</p>
-<div class='card'><p class='lead'>Shady is played offline: there is no account, we never ask for your real name, email or location, and we run no servers of our own. The app shows Google AdMob ads and sells in-app purchases through Google Play; those two parts do use the internet and are explained below.</p></div>
+<p class='muted'>Last updated: December 20, 2026</p>
+<div class='card'><p class='lead'>Shady is played offline: there is no account, we never ask for your real name, email or location, and we run no servers of our own. The app shows Google AdMob ads and sells in-app purchases through Google Play, and checks Google Firebase Remote Config to switch seasonal events on or off; those three parts do use the internet and are explained below.</p></div>
 <h2>What is kept on your phone</h2>
 <p>This data is stored only in the app's private storage and is deleted if you uninstall the app or clear its data:</p>
 <ul><li>The player names you type.</li><li>Your settings: language, theme, card style, sound, vibration and your consent answers.</li><li>Your custom word packs, your last game setup and your play statistics.</li><li>Your remaining free games, trial rounds and a cached copy of your purchases so the app works offline.</li></ul>
@@ -68,18 +70,20 @@
 <p>The secret words, questions and roles of each round are never logged or sent anywhere.</p>
 <h2>What leaves your phone</h2>
 <h3>Ads (Google AdMob)</h3>
-<p>The app shows interstitial and rewarded ads. To load them, the Google Mobile Ads SDK connects to the internet and may receive your IP address, device information and your advertising ID. Personalized ads are used only if you accept them on the consent screen; you can change this at any time in Settings → Privacy and ads. If you decline, ads are non-personalized and no automatic ads appear between games: only rewarded ads that you choose to watch. Ads never appear during a round of play.</p>
+<p>The app shows interstitial, rewarded, rewarded interstitial, native and app open ads. To load them, the Google Mobile Ads SDK connects to the internet and may receive your IP address, device information and your advertising ID. Personalized ads are used only if you accept them on the consent screen; you can change this at any time in Settings → Privacy and ads. If you decline, ads still appear but are non-personalized. In the European Union, the United Kingdom and Switzerland, Google's consent form also decides whether ads may be shown at all. Ads never appear during a round of play; buying “remove ads” or “unlock everything” turns ads off.</p>
 <p>More information: <a href='https://policies.google.com/technologies/ads'>policies.google.com/technologies/ads</a>.</p>
 <h3>Purchases (Google Play)</h3>
 <p>Purchases (remove ads, unlock everything) are processed by Google Play. We never receive your payment details; the app only asks Google Play which purchases you own.</p>
 <h3>Backup</h3>
 <p>Android Auto Backup is turned off for this app, so its data is not uploaded to your Google account.</p>
+<h3>Seasonal events (Google Firebase Remote Config)</h3>
+<p>When the app opens, Firebase Remote Config downloads a few settings (for example, whether the Christmas event is on and which content is free during it). For this, Google receives your IP address, basic device information and a Firebase installation ID, which does not identify you and is deleted when you uninstall the app. Nothing you do in the game is sent. Without internet, the app uses the saved values or the event dates.</p>
 <h3>Analytics and crash reports</h3>
 <p>The app does not send usage analytics or crash reports to any service. The switches in Settings → Privacy and ads store your preference in case this changes in the future; if it does, we will update this policy first.</p>
 <h2>What we never collect</h2>
 <ul><li>Your real name, email, phone number or account.</li><li>Your location.</li><li>Your contacts, photos, microphone or camera.</li><li>The player names you type: they never leave the phone.</li></ul>
 <h2>Permissions</h2>
-<ul><li><code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>: load ads and check purchases.</li><li><code>VIBRATE</code>: in-game vibration (you can turn it off in Settings).</li><li><code>AD_ID</code> and AdServices permissions: used by the ads SDK for the advertising ID.</li><li><code>BILLING</code>: purchases with Google Play.</li><li><code>WAKE_LOCK</code> and <code>FOREGROUND_SERVICE</code>: declared by the ads libraries for their background work.</li></ul>
+<ul><li><code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>: load ads, check purchases and download seasonal event settings.</li><li><code>VIBRATE</code>: in-game vibration (you can turn it off in Settings).</li><li><code>AD_ID</code> and AdServices permissions: used by the ads SDK for the advertising ID.</li><li><code>BILLING</code>: purchases with Google Play.</li><li><code>WAKE_LOCK</code> and <code>FOREGROUND_SERVICE</code>: declared by the ads libraries for their background work.</li></ul>
 <h2>Retention</h2>
 <p>On your phone, data stays until you uninstall the app or clear its data. We keep no data on servers of our own because we have none.</p>
 <h2>Children</h2>
