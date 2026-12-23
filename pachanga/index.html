@@ -1,41 +1,93 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pachanga: Juegos de Fiesta / Pachanga: Party Games</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pachanga: Juegos de Fiesta</title>
+<meta name="description" content="8 minijuegos de fiesta para jugar en grupo pasando un solo teléfono. / 8 party minigames for groups, played by passing a single phone around.">
+<link rel="canonical" href="https://cpinan.github.io/pachanga/">
+<link rel="icon" href="img/icon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pachanga: Juegos de Fiesta">
+<meta property="og:description" content="8 minijuegos de fiesta para jugar en grupo pasando un solo teléfono. / 8 party minigames for groups, played by passing a single phone around.">
+<meta property="og:url" content="https://cpinan.github.io/pachanga/">
+<meta property="og:image" content="https://cpinan.github.io/pachanga/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-  :root { --bg:#1A0B12; --card:#2A1220; --border:#4A2238; --text:#F4F0FA; --muted:#A99FC2; --accent:#FF6B35; --accent2:#E63946; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; padding: 20px; }
-  .container { max-width: 800px; margin: 0 auto; }
-  h1 { font-size: 1.8rem; margin: 30px 0 10px; text-align: center; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  h2 { color: var(--accent); font-size: 1.25rem; margin: 30px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-  h3 { color: var(--text); font-size: 1.02rem; margin: 18px 0 6px; }
-  p, li { margin-bottom: 10px; }
-  ul { padding-left: 22px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin: 20px 0; }
-  .muted { color: var(--muted); font-size: 0.92rem; text-align: center; }
-  .lead { color: var(--text); }
-  a { color: var(--accent); }
-  hr { border: 0; border-top: 1px solid var(--border); margin: 50px 0; }
-  code { background: #000; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
-  .btn { display: inline-block; margin: 6px 6px 0 0; padding: 10px 18px; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; text-decoration: none; font-weight: 600; }
+:root{color-scheme:light;--bg:#ff5230;--ink:#26093f;--hot:#26093f}
+.top{background:#ff5230}.top h1{color:#fff}
+.soon{background:#26093f;color:#fff}
+.games{background:#3b1263;color:#fff;border-radius:48px 48px 0 0}
+.list{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.list div{border-radius:28px;padding:24px 22px 28px;color:#26093f;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.list h3{font-size:1.65rem;line-height:1.05}
+.list div:nth-child(4n+1){background:#ffc82e}.list div:nth-child(4n+2){background:#ff8fc4}.list div:nth-child(4n+3){background:#c9a2ff}.list div:nth-child(4n){background:#ff8a5c}
+.wrap{background:#3b1263;padding-bottom:clamp(48px,7vw,100px)}
+.more{background:#ffc82e}
+@media(max-width:980px){.list{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.list div{padding:18px 16px 20px;min-height:170px}.list h3{font-size:1.35rem}.list{gap:12px}.games{border-radius:32px 32px 0 0}}
+*{box-sizing:border-box;min-width:0;margin:0}
+@font-face{font-family:Baloo;src:url(img/baloo2.woff2) format("woff2");font-weight:400 800;font-display:swap}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+[data-lang=es] body [lang=en],[data-lang=en] body [lang=es]{display:none}
+h1,h2,h3,.soon,.langs button{font-family:Baloo,system-ui,sans-serif}
+h1{font-size:clamp(3rem,8.4vw,6.4rem);line-height:.95;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.05;font-weight:800;margin-bottom:.7em;text-wrap:balance}
+h3{font-size:1.45rem;line-height:1.2;font-weight:700}
+a{color:inherit;text-underline-offset:.2em}
+img{max-width:100%;height:auto}
+.band{padding:clamp(48px,7vw,100px) max(5vw,20px)}
+.in{max-width:1160px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(5vw,20px);position:relative;z-index:2}
+header>a{display:flex}header>a img{border-radius:12px;width:44px;height:44px}
+.langs{display:flex;gap:4px}
+.langs button{min-height:44px;padding:0 14px;border:0;border-radius:22px;background:none;color:inherit;font-size:1rem;font-weight:600;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2vw;padding:0 max(5vw,20px,calc((100vw - 1160px)/2)) clamp(40px,6vw,88px)}
+.hero .art{width:100%;display:block;margin:-6% 0;-webkit-mask:radial-gradient(closest-side,#000 86%,transparent);mask:radial-gradient(closest-side,#000 86%,transparent)}
+.sub{font-family:Baloo,system-ui,sans-serif;font-weight:700;font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.15;margin-top:.3em}
+.lead{font-size:1.2rem;max-width:32em;margin:1em 0 1.5em}
+.soon{display:inline-block;padding:.65em 1.4em;border-radius:99px;font-weight:700;font-size:1.15rem;text-decoration:none}
+.shots{display:flex;gap:18px;overflow-x:auto;padding:4px max(5vw,20px) 20px;scroll-snap-type:x proximity;scroll-padding:max(5vw,20px)}
+.shots img{flex:none;width:min(62vw,250px);border-radius:22px;scroll-snap-align:start}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
+.cols p{margin-top:.4em}
+footer{padding:36px max(5vw,20px);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px}
+footer a{padding:8px 0}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .art{grid-row:1;width:min(78vw,360px);margin:-3% auto}.cols{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+footer{background:#26093f;color:#fff}footer :focus-visible{outline-color:#ffc82e}
 </style>
+<noscript><style>[data-lang=es] body [lang=en]{display:revert}.langs{display:none}</style></noscript>
 </head>
 <body>
-<div class="container">
-<h1>Pachanga: Juegos de Fiesta</h1>
-<p class="muted">Pachanga: Party Games</p>
-<div class="card">
-<p class="lead">Minijuegos de fiesta para pasar el teléfono: La Bomba, Duelo de reflejos, Verdad o reto, Mímica y más. Un solo teléfono, sin internet para jugar.</p>
-<p><a class="btn" href="privacy.html">Política de privacidad</a> <a class="btn" href="mailto:carlos.pinan@gmail.com">Soporte</a></p>
+<div class="top">
+<header><a href="./"><img src="img/icon.png" width="44" height="44" alt="Pachanga: Juegos de Fiesta"></a>
+<div class="langs"><button type="button" data-l="es" aria-pressed="true">Español</button><button type="button" data-l="en" aria-pressed="false">English</button></div></header>
+<div class="hero"><div>
+<h1 lang="es">Pachanga</h1><h1 lang="en">Pachanga</h1><p class="sub" lang="es">Juegos de fiesta</p><p class="sub" lang="en">Party games</p><p class="lead" lang="es">Ocho minijuegos para el grupo y un solo teléfono. Elige uno, pásalo y que empiece la pachanga.</p><p class="lead" lang="en">Eight minigames for the whole group on a single phone. Pick one, pass it around and let the party start.</p>
+<!-- When the app is live on Google Play, replace both "soon" spans with:
+<a class="soon" href="https://play.google.com/store/apps/details?id=com.cpinan.pachanga">Google Play</a> -->
+<span class="soon" lang="es">Próximamente en Google Play</span><span class="soon" lang="en">Coming soon to Google Play</span>
+</div><img class="art" src="img/mascot.webp" width="1000" height="1000" alt=""></div>
 </div>
-<hr>
-<div class="card">
-<p class="lead">Party minigames you play by passing the phone: The Bomb, Reflex Duel, Truth or Dare, Charades and more. One phone, no internet needed to play.</p>
-<p><a class="btn" href="privacy.html">Privacy policy</a> <a class="btn" href="mailto:carlos.pinan@gmail.com">Support</a></p>
-</div>
-</div>
+<main>
+<section class="band games"><div class="in"><h2 lang="es">¿A qué jugamos?</h2><h2 lang="en">What are we playing?</h2><div class="list"><div><h3 lang="es">La Bomba</h3><h3 lang="en">The Bomb</h3><p lang="es">Pásala antes de que explote.</p><p lang="en">Pass it before it blows up.</p></div><div><h3 lang="es">¿Quién es más probable?</h3><h3 lang="en">Most likely to</h3><p lang="es">Lee la frase y todos señalan a la vez.</p><p lang="en">Read the prompt and everyone points at once.</p></div><div><h3 lang="es">Duelo de reflejos</h3><h3 lang="en">Reflex duel</h3><p lang="es">Quien toque primero gana.</p><p lang="en">First to tap wins.</p></div><div><h3 lang="es">Verdad o reto</h3><h3 lang="en">Truth or dare</h3><p lang="es">La ruleta decide.</p><p lang="en">The wheel decides.</p></div><div><h3 lang="es">Mímica</h3><h3 lang="en">Charades</h3><p lang="es">Adivina con el teléfono en la frente.</p><p lang="en">Guess with the phone on your forehead.</p></div><div><h3 lang="es">Categorías relámpago</h3><h3 lang="en">Lightning categories</h3><p lang="es">Una letra, una categoría, sin repetir.</p><p lang="en">One letter, one category, no repeats.</p></div><div><h3 lang="es">Agita más</h3><h3 lang="en">Shake race</h3><p lang="es">Quien más agite el teléfono, gana.</p><p lang="en">Most shakes wins.</p></div><div><h3 lang="es">Mentiroso</h3><h3 lang="en">Liar</h3><p lang="es">¿Verdad o mentira?</p><p lang="en">True or false?</p></div></div></div></section>
+<div class="wrap"><div class="shots" tabindex="0" role="region" aria-label="Capturas / Screenshots"><img lang="es" src="img/01_es-419.webp" width="540" height="960" loading="lazy" alt="Los ocho juegos"><img lang="en" src="img/01_en-US.webp" width="540" height="960" loading="lazy" alt="The eight games"><img lang="es" src="img/02_es-419.webp" width="540" height="960" loading="lazy" alt="La Bomba"><img lang="en" src="img/02_en-US.webp" width="540" height="960" loading="lazy" alt="The Bomb"><img lang="es" src="img/03_es-419.webp" width="540" height="960" loading="lazy" alt="Verdad o reto"><img lang="en" src="img/03_en-US.webp" width="540" height="960" loading="lazy" alt="Truth or dare"><img lang="es" src="img/04_es-419.webp" width="540" height="960" loading="lazy" alt="¿Quién es más probable?"><img lang="es" src="img/05_es-419.webp" width="540" height="960" loading="lazy" alt="Mímica"><img lang="en" src="img/04_en-US.webp" width="540" height="960" loading="lazy" alt="Charades"></div></div>
+<section class="band more"><div class="in"><div class="cols"><div><h3 lang="es">Gratis para empezar</h3><h3 lang="en">Free to start</h3><p lang="es">Empiezas con 3 partidas gratis y ganas 2 más por cada anuncio con recompensa. La Bomba y ¿Quién es más probable? están abiertos; los demás traen 3 pruebas y luego se desbloquean 24 horas con un anuncio, o para siempre con una compra.</p><p lang="en">You start with 3 free games and earn 2 more per rewarded ad. The Bomb and Most likely to are open; the others come with 3 trials, then unlock for 24 hours with an ad, or forever with a purchase.</p></div><div><h3 lang="es">Sin internet ni cuentas</h3><h3 lang="en">No internet, no accounts</h3><p lang="es">Los juegos funcionan sin conexión. Los nombres que escribes se quedan en tu teléfono.</p><p lang="en">Games work offline. The names you type stay on your phone.</p></div><div><h3 lang="es">Anuncios fuera de la ronda</h3><h3 lang="en">Ads stay out of the round</h3><p lang="es">Aparecen al terminar una partida o al volver al inicio. Las compras los quitan.</p><p lang="en">They show when a match ends or when you return to the home screen. Purchases remove them.</p></div></div></div></section>
+</main>
+<footer>
+<a href='privacy.html' lang="es">Política de privacidad</a><a href='privacy.html' lang="en">Privacy policy</a>
+<span><span lang="es">Soporte:</span><span lang="en">Support:</span> <a href="mailto:carlos.pinan@gmail.com">carlos.pinan@gmail.com</a></span>
+<a href="/">Carlos Piñán</a>
+</footer>
+<script>
+{const h=document.documentElement,b=[...document.querySelectorAll('.langs button')],T={"es": "Pachanga: Juegos de Fiesta", "en": "Pachanga: Party Games"};
+const set=l=>{h.lang=h.dataset.lang=l;document.title=T[l];b.forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l))};
+b.forEach(x=>x.onclick=()=>{set(x.dataset.l);history.replaceState(null,'','#'+x.dataset.l)});
+const q=location.hash.slice(1);set(q==='es'||q==='en'?q:/^es/i.test(navigator.language)?'es':'en')}
+</script>
 </body>
 </html>

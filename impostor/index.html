@@ -1,41 +1,92 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sospechoso / Shady</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sospechoso: ¿Quién miente?</title>
+<meta name="description" content="Juego de fiesta de 3 a 12 jugadores: pasen el teléfono y descubran al impostor. / Party game for 3 to 12 players: pass the phone and find the impostor.">
+<link rel="canonical" href="https://cpinan.github.io/impostor/">
+<link rel="icon" href="img/icon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sospechoso: ¿Quién miente?">
+<meta property="og:description" content="Juego de fiesta de 3 a 12 jugadores: pasen el teléfono y descubran al impostor. / Party game for 3 to 12 players: pass the phone and find the impostor.">
+<meta property="og:url" content="https://cpinan.github.io/impostor/">
+<meta property="og:image" content="https://cpinan.github.io/impostor/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-  :root { --bg:#120B24; --card:#1C1336; --border:#34265C; --text:#F4F0FA; --muted:#A99FC2; --accent:#8B5CF6; --accent2:#EC4899; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; padding: 20px; }
-  .container { max-width: 800px; margin: 0 auto; }
-  h1 { font-size: 1.8rem; margin: 30px 0 10px; text-align: center; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  h2 { color: var(--accent); font-size: 1.25rem; margin: 30px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-  h3 { color: var(--text); font-size: 1.02rem; margin: 18px 0 6px; }
-  p, li { margin-bottom: 10px; }
-  ul { padding-left: 22px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin: 20px 0; }
-  .muted { color: var(--muted); font-size: 0.92rem; text-align: center; }
-  .lead { color: var(--text); }
-  a { color: var(--accent); }
-  hr { border: 0; border-top: 1px solid var(--border); margin: 50px 0; }
-  code { background: #000; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
-  .btn { display: inline-block; margin: 6px 6px 0 0; padding: 10px 18px; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; text-decoration: none; font-weight: 600; }
+:root{color-scheme:dark;--bg:#0a0424;--ink:#f5f0ff;--hot:#ff3da0}
+.top{background:#0a0424}.sub{color:#cdb4ff}
+.soon{background:#ff3da0;color:#1c0016}
+.play{background:#6d28e8}.play .in{display:grid;grid-template-columns:1.5fr 1fr;gap:6vw;align-items:center}
+.play img{border-radius:28px;width:100%;max-width:330px;justify-self:end;transform:rotate(4deg)}
+ol{padding:0;list-style:none}ol li{padding:18px 0;border-top:2px solid #9a68f5}
+.modes .in>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 32px;padding:20px 0;border-top:2px solid #35206b;align-items:baseline}
+.modes h3{font-size:clamp(1.8rem,4vw,2.8rem);color:#cdb4ff}.modes p{font-size:1.15rem}
+.more{background:#1b0d4a}
+@media(max-width:760px){.play .in,.modes .in>div{grid-template-columns:1fr}.play img{justify-self:center;width:66vw}}
+*{box-sizing:border-box;min-width:0;margin:0}
+@font-face{font-family:Baloo;src:url(img/baloo2.woff2) format("woff2");font-weight:400 800;font-display:swap}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+[data-lang=es] body [lang=en],[data-lang=en] body [lang=es]{display:none}
+h1,h2,h3,.soon,.langs button{font-family:Baloo,system-ui,sans-serif}
+h1{font-size:clamp(3rem,8.4vw,6.4rem);line-height:.95;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.05;font-weight:800;margin-bottom:.7em;text-wrap:balance}
+h3{font-size:1.45rem;line-height:1.2;font-weight:700}
+a{color:inherit;text-underline-offset:.2em}
+img{max-width:100%;height:auto}
+.band{padding:clamp(48px,7vw,100px) max(5vw,20px)}
+.in{max-width:1160px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(5vw,20px);position:relative;z-index:2}
+header>a{display:flex}header>a img{border-radius:12px;width:44px;height:44px}
+.langs{display:flex;gap:4px}
+.langs button{min-height:44px;padding:0 14px;border:0;border-radius:22px;background:none;color:inherit;font-size:1rem;font-weight:600;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2vw;padding:0 max(5vw,20px,calc((100vw - 1160px)/2)) clamp(40px,6vw,88px)}
+.hero .art{width:100%;display:block;margin:-6% 0;-webkit-mask:radial-gradient(closest-side,#000 86%,transparent);mask:radial-gradient(closest-side,#000 86%,transparent)}
+.sub{font-family:Baloo,system-ui,sans-serif;font-weight:700;font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.15;margin-top:.3em}
+.lead{font-size:1.2rem;max-width:32em;margin:1em 0 1.5em}
+.soon{display:inline-block;padding:.65em 1.4em;border-radius:99px;font-weight:700;font-size:1.15rem;text-decoration:none}
+.shots{display:flex;gap:18px;overflow-x:auto;padding:4px max(5vw,20px) 20px;scroll-snap-type:x proximity;scroll-padding:max(5vw,20px)}
+.shots img{flex:none;width:min(62vw,250px);border-radius:22px;scroll-snap-align:start}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
+.cols p{margin-top:.4em}
+footer{padding:36px max(5vw,20px);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px}
+footer a{padding:8px 0}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .art{grid-row:1;width:min(78vw,360px);margin:-3% auto}.cols{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+footer{background:#1b0d4a;border-top:2px solid #35206b}
 </style>
+<noscript><style>[data-lang=es] body [lang=en]{display:revert}.langs{display:none}</style></noscript>
 </head>
 <body>
-<div class="container">
-<h1>Sospechoso</h1>
-<p class="muted">Shady</p>
-<div class="card">
-<p class="lead">El juego del impostor para pasar el teléfono. De 3 a 12 jugadores, 5 modos, sin internet para jugar.</p>
-<p><a class="btn" href="privacy.html">Política de privacidad</a> <a class="btn" href="mailto:carlos.pinan@gmail.com">Soporte</a></p>
+<div class="top">
+<header><a href="./"><img src="img/icon.png" width="44" height="44" alt="Sospechoso: ¿Quién miente?"></a>
+<div class="langs"><button type="button" data-l="es" aria-pressed="true">Español</button><button type="button" data-l="en" aria-pressed="false">English</button></div></header>
+<div class="hero"><div>
+<h1 lang="es">Sospechoso</h1><h1 lang="en">Shady</h1><p class="sub" lang="es">¿Quién miente?</p><p class="sub" lang="en">Who’s the impostor?</p><p class="lead" lang="es">Todos conocen la palabra, menos uno. Pasen el teléfono, den pistas y voten antes de que el impostor la adivine. De 3 a 12 jugadores.</p><p class="lead" lang="en">Everyone knows the word, except one. Pass the phone, give clues and vote before the impostor guesses it. For 3 to 12 players.</p>
+<!-- When the app is live on Google Play, replace both "soon" spans with:
+<a class="soon" href="https://play.google.com/store/apps/details?id=com.cpinan.impostor">Google Play</a> -->
+<span class="soon" lang="es">Próximamente en Google Play</span><span class="soon" lang="en">Coming soon to Google Play</span>
+</div><img class="art" src="img/mascot.webp" width="1000" height="1000" alt=""></div>
 </div>
-<hr>
-<div class="card">
-<p class="lead">The impostor party game you play by passing the phone. 3 to 12 players, 5 modes, no internet needed to play.</p>
-<p><a class="btn" href="privacy.html">Privacy policy</a> <a class="btn" href="mailto:carlos.pinan@gmail.com">Support</a></p>
-</div>
-</div>
+<main>
+<section class="band play"><div class="in"><div><h2 lang="es">Cómo se juega</h2><h2 lang="en">How to play</h2><ol><li><h3 lang="es">Elijan un modo</h3><h3 lang="en">Pick a mode</h3><p lang="es">Escojan las categorías y escriban los nombres.</p><p lang="en">Choose the categories and type the players’ names.</p></li><li><h3 lang="es">Pasen el teléfono</h3><h3 lang="en">Pass the phone</h3><p lang="es">Cada uno toca su carta, la memoriza y la oculta.</p><p lang="en">Each player taps their card, memorizes it and hides it.</p></li><li><h3 lang="es">Den pistas y debatan</h3><h3 lang="en">Give clues and debate</h3><p lang="es">Una pista por turno, contra el temporizador.</p><p lang="en">One clue per turn, against the timer.</p></li><li><h3 lang="es">Voten</h3><h3 lang="en">Vote</h3><p lang="es">Si atrapan al impostor, aún tiene una última oportunidad de adivinar la palabra.</p><p lang="en">If you catch the impostor, they still get one last chance to guess the word.</p></li></ol></div><img lang="es" src="img/02_es-419.webp" width="540" height="960" loading="lazy" alt="Carta secreta que dice Impostor"><img lang="en" src="img/02_en-US.webp" width="540" height="960" loading="lazy" alt="Secret card that says Impostor"></div></section>
+<section class="band modes"><div class="in"><h2 lang="es">Cinco modos para mentir</h2><h2 lang="en">Five ways to lie</h2><div><h3 lang="es">Palabra</h3><h3 lang="en">Word</h3><p lang="es">Todos conocen la palabra, menos el impostor.</p><p lang="en">Everyone knows the word except the impostor.</p></div><div><h3 lang="es">Pregunta distinta</h3><h3 lang="en">Odd question</h3><p lang="es">Todos reciben la misma pregunta… menos uno.</p><p lang="en">Everyone gets the same question… except one.</p></div><div><h3 lang="es">Dibujo</h3><h3 lang="en">Drawing</h3><p lang="es">Un trazo cada uno. El impostor improvisa.</p><p lang="en">One stroke each. The impostor improvises.</p></div><div><h3 lang="es">Lugares</h3><h3 lang="en">Places</h3><p lang="es">Todos saben el lugar menos el espía, que debe adivinarlo.</p><p lang="en">Everyone knows the place except the spy, who must guess it.</p></div><div><h3 lang="es">Emojis</h3><h3 lang="en">Emojis</h3><p lang="es">Describe la palabra solo con emojis.</p><p lang="en">Describe the phrase using only emojis.</p></div></div></section>
+<div class="shots" tabindex="0" role="region" aria-label="Capturas / Screenshots"><img lang="es" src="img/01_es-419.webp" width="540" height="960" loading="lazy" alt="Pantalla de inicio"><img lang="en" src="img/01_en-US.webp" width="540" height="960" loading="lazy" alt="Home screen"><img lang="es" src="img/03_es-419.webp" width="540" height="960" loading="lazy" alt="Temporizador del debate"><img lang="en" src="img/03_en-US.webp" width="540" height="960" loading="lazy" alt="Debate timer"><img lang="es" src="img/05_es-419.webp" width="540" height="960" loading="lazy" alt="Modo Dibujo"><img lang="en" src="img/05_en-US.webp" width="540" height="960" loading="lazy" alt="Drawing mode"><img lang="es" src="img/06_es-419.webp" width="540" height="960" loading="lazy" alt="Modo Lugares"><img lang="en" src="img/06_en-US.webp" width="540" height="960" loading="lazy" alt="Places mode"><img lang="es" src="img/07_es-419.webp" width="540" height="960" loading="lazy" alt="Modo Emojis"><img lang="en" src="img/07_en-US.webp" width="540" height="960" loading="lazy" alt="Emojis mode"><img lang="es" src="img/04_es-419.webp" width="540" height="960" loading="lazy" alt="Resultado de la ronda"><img lang="en" src="img/04_en-US.webp" width="540" height="960" loading="lazy" alt="Round result"><img lang="es" src="img/08_es-419.webp" width="540" height="960" loading="lazy" alt="Opciones de la partida"><img lang="en" src="img/08_en-US.webp" width="540" height="960" loading="lazy" alt="Game options"></div>
+<section class="band more"><div class="in"><div class="cols"><div><h3 lang="es">Sin internet ni cuentas</h3><h3 lang="en">No internet, no accounts</h3><p lang="es">Las partidas funcionan sin conexión. Los nombres que escribes se quedan en tu teléfono.</p><p lang="en">Games work offline. The names you type stay on your phone.</p></div><div><h3 lang="es">Tus propias palabras</h3><h3 lang="en">Your own words</h3><p lang="es">Categorías gratis como comida, animales, lugares y Perú. También puedes crear tus packs.</p><p lang="en">Free categories such as food, animals, places and jobs. You can also create your own packs.</p></div><div><h3 lang="es">Gratis con anuncios</h3><h3 lang="en">Free with ads</h3><p lang="es">Puedes ganar más rondas gratis viendo un anuncio con recompensa. Los demás aparecen entre rondas, nunca al revelar una carta ni durante el debate. Las compras los quitan o desbloquean packs, modos y temas.</p><p lang="en">Earn more free rounds by watching a rewarded ad. Other ads show between rounds, never while a card is revealed or during the debate. Purchases remove them or unlock packs, modes and themes.</p></div></div></div></section>
+</main>
+<footer>
+<a href='privacy.html' lang="es">Política de privacidad</a><a href='privacy.html' lang="en">Privacy policy</a>
+<span><span lang="es">Soporte:</span><span lang="en">Support:</span> <a href="mailto:carlos.pinan@gmail.com">carlos.pinan@gmail.com</a></span>
+<a href="/">Carlos Piñán</a>
+</footer>
+<script>
+{const h=document.documentElement,b=[...document.querySelectorAll('.langs button')],T={"es": "Sospechoso: ¿Quién miente?", "en": "Shady: Who's the Impostor?"};
+const set=l=>{h.lang=h.dataset.lang=l;document.title=T[l];b.forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l))};
+b.forEach(x=>x.onclick=()=>{set(x.dataset.l);history.replaceState(null,'','#'+x.dataset.l)});
+const q=location.hash.slice(1);set(q==='es'||q==='en'?q:/^es/i.test(navigator.language)?'es':'en')}
+</script>
 </body>
 </html>
