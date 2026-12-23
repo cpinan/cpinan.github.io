@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sospechoso: ¿Quién miente?</title>
-<meta name="description" content="Juego de fiesta de 3 a 12 jugadores: pasen el teléfono y descubran al impostor. / Party game for 3 to 12 players: pass the phone and find the impostor.">
+<title>Sospechoso: Juego del Impostor</title>
+<meta name="description" content="Juego del impostor con palabras para fiestas, de 3 a 12 jugadores con un solo teléfono. / Imposter word game for parties: 3 to 12 players on one phone.">
 <link rel="canonical" href="https://cpinan.github.io/impostor/">
 <link rel="icon" href="img/icon.png" type="image/png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sospechoso: ¿Quién miente?">
-<meta property="og:description" content="Juego de fiesta de 3 a 12 jugadores: pasen el teléfono y descubran al impostor. / Party game for 3 to 12 players: pass the phone and find the impostor.">
+<meta property="og:title" content="Sospechoso: Juego del Impostor">
+<meta property="og:description" content="Juego del impostor con palabras para fiestas, de 3 a 12 jugadores con un solo teléfono. / Imposter word game for parties: 3 to 12 players on one phone.">
 <meta property="og:url" content="https://cpinan.github.io/impostor/">
 <meta property="og:image" content="https://cpinan.github.io/impostor/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Sospechoso: Juego del Impostor", "alternateName": "Shady: Imposter Word Game", "description": "Juego del impostor con palabras para fiestas, de 3 a 12 jugadores con un solo teléfono.", "operatingSystem": "Android 8.0+", "applicationCategory": "GameApplication", "inLanguage": ["es", "en"], "url": "https://cpinan.github.io/impostor/", "image": "https://cpinan.github.io/impostor/img/og.jpg", "author": {"@type": "Person", "name": "Carlos Piñán"}}</script>
 <style>
 :root{color-scheme:dark;--bg:#0a0424;--ink:#f5f0ff;--hot:#ff3da0}
 .top{background:#0a0424}.sub{color:#cdb4ff}
@@ -62,7 +63,7 @@ footer{background:#1b0d4a;border-top:2px solid #35206b}
 </head>
 <body>
 <div class="top">
-<header><a href="./"><img src="img/icon.png" width="44" height="44" alt="Sospechoso: ¿Quién miente?"></a>
+<header><a href="./"><img src="img/icon.png" width="44" height="44" alt="Sospechoso: Juego del Impostor"></a>
 <div class="langs"><button type="button" data-l="es" aria-pressed="true">Español</button><button type="button" data-l="en" aria-pressed="false">English</button></div></header>
 <div class="hero"><div>
 <h1 lang="es">Sospechoso</h1><h1 lang="en">Shady</h1><p class="sub" lang="es">¿Quién miente?</p><p class="sub" lang="en">Who’s the impostor?</p><p class="lead" lang="es">Todos conocen la palabra, menos uno. Pasen el teléfono, den pistas y voten antes de que el impostor la adivine. De 3 a 12 jugadores.</p><p class="lead" lang="en">Everyone knows the word, except one. Pass the phone, give clues and vote before the impostor guesses it. For 3 to 12 players.</p>
@@ -83,7 +84,7 @@ footer{background:#1b0d4a;border-top:2px solid #35206b}
 <a href="/">Carlos Piñán</a>
 </footer>
 <script>
-{const h=document.documentElement,b=[...document.querySelectorAll('.langs button')],T={"es": "Sospechoso: ¿Quién miente?", "en": "Shady: Who's the Impostor?"};
+{const h=document.documentElement,b=[...document.querySelectorAll('.langs button')],T={"es": "Sospechoso: Juego del Impostor", "en": "Shady: Imposter Word Game"};
 const set=l=>{h.lang=h.dataset.lang=l;document.title=T[l];b.forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===l))};
 b.forEach(x=>x.onclick=()=>{set(x.dataset.l);history.replaceState(null,'','#'+x.dataset.l)});
 const q=location.hash.slice(1);set(q==='es'||q==='en'?q:/^es/i.test(navigator.language)?'es':'en')}
